@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Warm Mist & Graphite neutrals (all text ≥4.5:1 on card, page and muted). */
+  --bg: #ffffff;
+  --page: #f8f7f5;
+  --card: #ffffff;
+  --muted: #f3f1ee;
+  --border: #e8e4df;
+  --fg: #16130f;
+  --fg-muted: #5f5a54;
+  --fg-subtle: #706b64;
+  /* Soft lift: diffuse, offset shadows; never a hard drop. */
+  --card-shadow: 0 1px 2px rgb(40 28 16 / 0.04), 0 4px 16px rgb(40 28 16 / 0.06);
+  --card-shadow-hover: 0 2px 4px rgb(40 28 16 / 0.06), 0 12px 32px rgb(40 28 16 / 0.1);
+  /* Action colour: the crest's colour if set, otherwise the house colour (Oswald orange). */
+  --accent: var(--brand-light, #c54a0a);
+  --accent-fg: var(--brand-light-text, #ffffff);
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, #ffffff);
+}
+
+.dark {
+  --bg: #0e0d0b;
+  --page: #0e0d0b;
+  --card: #171512;
+  --muted: #211e1a;
+  --border: #2e2a25;
+  --fg: #f4f1ec;
+  --fg-muted: #aaa49b;
+  --fg-subtle: #958f86;
+  /* In the dark, depth comes mostly from surface steps and borders. */
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --card-shadow-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.35);
+  --accent: var(--brand-dark, #ea580c);
+  --accent-fg: var(--brand-dark-text, #0f1115);
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, #171512);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--page);
+  color: var(--fg);
+  caret-color: var(--accent);
+}
+
+/* Browser surfaces carry the house colour too. */
+::selection {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  color: var(--fg);
+}
+:focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Printing: only the .print-area is printed (used by the schedule printout). */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    color: #000;
+    background: #fff;
+  }
+}
+
+/* Landing page scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Login ticket: perforation notches cut out of the stub, and the one entrance moment. */
+.ticket {
+  filter: drop-shadow(0 1px 2px rgb(40 28 16 / 0.05)) drop-shadow(0 6px 18px rgb(40 28 16 / 0.08));
+}
+.dark .ticket {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+}
+.ticket-stub {
+  --notch: 13px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000) ,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
+    radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000);
+  mask-composite: intersect;
+}
+@media (min-width: 768px) {
+  .ticket-stub {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000);
+    mask-composite: intersect;
+  }
+}
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+.stamp {
+  opacity: 1;
+  transform: rotate(-8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-in {
+    animation: ticket-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stamp {
+    animation: stamp-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}

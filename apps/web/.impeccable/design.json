@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T10:16:47.932193+00:00",
+  "title": "Design System: Oswald House Sports",
+  "extensions": {
+    "colorMeta": {
+      "pavilion-orange": {
+        "role": "primary",
+        "displayName": "Pavilion Orange",
+        "canonical": "#ea580c",
+        "tonalRamp": [
+          "#3a1603",
+          "#692805",
+          "#983908",
+          "#c74b0a",
+          "#ef8249",
+          "#f4ac86",
+          "#fad5c2",
+          "#fdf2ec"
+        ]
+      },
+      "pavilion-orange-deep": {
+        "role": "primary",
+        "displayName": "Pavilion Orange Deep",
+        "canonical": "var(--accent) (light mode default: #c54a0a)",
+        "tonalRamp": [
+          "#311202",
+          "#592104",
+          "#803006",
+          "#a73f08",
+          "#d47747",
+          "#e2a484",
+          "#f0d2c2",
+          "#faf1eb"
+        ]
+      },
+      "pavilion-orange-tint": {
+        "role": "primary",
+        "displayName": "Pavilion Orange Tint",
+        "canonical": "color-mix(in oklab, var(--accent) 10%, #ffffff)",
+        "tonalRamp": [
+          "#3e3b3a",
+          "#706b67",
+          "#a29a96",
+          "#d4c9c4",
+          "#faf2ec",
+          "#fcf6f2",
+          "#fefaf9",
+          "#fffefd"
+        ]
+      },
+      "mist-page": {
+        "role": "neutral",
+        "displayName": "Mist Page",
+        "canonical": "#f8f7f5",
+        "tonalRamp": [
+          "#3e3e3d",
+          "#706f6e",
+          "#a1a19f",
+          "#d3d2d0",
+          "#faf9f8",
+          "#fcfbfa",
+          "#fdfdfc",
+          "#fefefe"
+        ]
+      },
+      "mist-card": {
+        "role": "neutral",
+        "displayName": "Mist Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "mist-muted": {
+        "role": "neutral",
+        "displayName": "Mist Muted",
+        "canonical": "#f3f1ee",
+        "tonalRamp": [
+          "#3d3c3c",
+          "#6d6c6b",
+          "#9e9d9b",
+          "#cfcdca",
+          "#f6f4f2",
+          "#f9f8f6",
+          "#fcfcfb",
+          "#fefefe"
+        ]
+      },
+      "mist-border": {
+        "role": "neutral",
+        "displayName": "Mist Border",
+        "canonical": "#e8e4df",
+        "tonalRamp": [
+          "#3a3938",
+          "#686764",
+          "#979491",
+          "#c5c2be",
+          "#eeebe7",
+          "#f4f2ef",
+          "#f9f8f7",
+          "#fdfdfc"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#16130f",
+        "tonalRamp": [
+          "#060504",
+          "#0a0907",
+          "#0e0c0a",
+          "#13100d",
+          "#504e4b",
+          "#8a8987",
+          "#c5c4c3",
+          "#ececec"
+        ]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#5f5a54",
+        "tonalRamp": [
+          "#181615",
+          "#2b2826",
+          "#3e3a37",
+          "#514c47",
+          "#87837f",
+          "#afacaa",
+          "#d7d6d4",
+          "#f2f2f1"
+        ]
+      },
+      "graphite-subtle": {
+        "role": "neutral",
+        "displayName": "Graphite Subtle",
+        "canonical": "#706b64",
+        "tonalRamp": [
+          "#1c1b19",
+          "#32302d",
+          "#494641",
+          "#5f5b55",
+          "#94908b",
+          "#b8b5b2",
+          "#dbdad8",
+          "#f4f3f3"
+        ]
+      },
+      "night-page": {
+        "role": "neutral",
+        "displayName": "Night Page",
+        "canonical": "#0e0d0b",
+        "tonalRamp": [
+          "#040303",
+          "#060605",
+          "#090807",
+          "#0c0b09",
+          "#4a4a48",
+          "#868685",
+          "#c3c2c2",
+          "#ececeb"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#171512",
+        "tonalRamp": [
+          "#060504",
+          "#0a0908",
+          "#0f0e0c",
+          "#14120f",
+          "#51504d",
+          "#8b8a88",
+          "#c5c4c4",
+          "#ececec"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#211e1a",
+        "tonalRamp": [
+          "#080806",
+          "#0f0e0c",
+          "#151411",
+          "#1c1a16",
+          "#585653",
+          "#908e8c",
+          "#c8c7c6",
+          "#ededed"
+        ]
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "Night Border",
+        "canonical": "#2e2a25",
+        "tonalRamp": [
+          "#0c0a09",
+          "#151311",
+          "#1e1b18",
+          "#27241f",
+          "#625f5c",
+          "#969492",
+          "#cbcac8",
+          "#eeeeee"
+        ]
+      },
+      "leslie-blue": {
+        "role": "secondary",
+        "displayName": "Leslie Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#09193b",
+          "#112d6a",
+          "#184099",
+          "#1f54c8",
+          "#5c8af0",
+          "#92b1f5",
+          "#c8d8fa",
+          "#eef3fd"
+        ]
+      },
+      "nicholas-green": {
+        "role": "secondary",
+        "displayName": "Nicholas Green",
+        "canonical": "#16a34a",
+        "tonalRamp": [
+          "#062912",
+          "#0a4921",
+          "#0e6a30",
+          "#138b3f",
+          "#50ba77",
+          "#8ad1a4",
+          "#c5e8d2",
+          "#ecf8f1"
+        ]
+      },
+      "status-success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#047857",
+        "tonalRamp": [
+          "#011e16",
+          "#023627",
+          "#034e39",
+          "#03664a",
+          "#439a81",
+          "#82bcab",
+          "#c0ddd5",
+          "#ebf4f2"
+        ]
+      },
+      "status-success-tint": {
+        "role": "status",
+        "displayName": "Success Tint",
+        "canonical": "#ecfdf5",
+        "tonalRamp": [
+          "#3b3f3d",
+          "#6a726e",
+          "#99a49f",
+          "#c9d7d0",
+          "#f1fef8",
+          "#f6fefa",
+          "#fafefc",
+          "#fdfffe"
+        ]
+      },
+      "status-warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#2d1502",
+          "#512504",
+          "#753606",
+          "#994708",
+          "#c77e46",
+          "#daa984",
+          "#ecd4c2",
+          "#f9f1eb"
+        ]
+      },
+      "status-warning-tint": {
+        "role": "status",
+        "displayName": "Warning Tint",
+        "canonical": "#fffbeb",
+        "tonalRamp": [
+          "#403f3b",
+          "#73716a",
+          "#a6a399",
+          "#d9d5c8",
+          "#fffcf0",
+          "#fffdf5",
+          "#fffefa",
+          "#fffffd"
+        ]
+      },
+      "status-danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#2e0707",
+          "#530d0d",
+          "#781212",
+          "#9d1818",
+          "#ca5555",
+          "#dc8e8e",
+          "#eec6c6",
+          "#f9eded"
+        ]
+      },
+      "status-danger-tint": {
+        "role": "status",
+        "displayName": "Danger Tint",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#403c3c",
+          "#726d6d",
+          "#a59d9d",
+          "#d8cece",
+          "#fef5f5",
+          "#fef8f8",
+          "#fffcfc",
+          "#fffefe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles and greetings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings and primary list-row text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tables, descriptions, forms, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section labels and captions."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Points, counts and progress, always with a small muted unit."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgb(40 28 16 / 0.04), 0 4px 16px rgb(40 28 16 / 0.06)",
+        "purpose": "All cards at rest (token: shadow-card). Dark mode: 0 1px 2px rgb(0 0 0 / 0.3)."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 2px 4px rgb(40 28 16 / 0.06), 0 12px 32px rgb(40 28 16 / 0.1)",
+        "purpose": "Card hover lift (token: shadow-card-hover), with a 4px rise on landing cards."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
+        "purpose": "Menus, notification panel, toasts."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)",
+        "purpose": "Modal dialogs over a 40% black scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "150ms ease",
+        "purpose": "Hover and colour changes on buttons, nav items and inputs."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); 28px rise",
+        "purpose": "Landing sections fade and rise in on scroll."
+      },
+      {
+        "name": "count-up",
+        "value": "1200ms ease-out cubic",
+        "purpose": "Landing numbers count up when visible."
+      },
+      {
+        "name": "float",
+        "value": "6s ease-in-out infinite, 14px",
+        "purpose": "Hero crest and stat chips drift gently."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disables reveal, float and count-up animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a page: Save, Add student, Record results.",
+      "html": "<button class=\"ds-btn-primary\">Save results</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:500;font-family: Geist, ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:background .15s, opacity .15s, color .15s;background:var(--accent, #c54a0a);color:var(--accent-fg, #ffffff);border:none;} .ds-btn-primary:hover{opacity:.9;} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent, #c54a0a) 30%, transparent);} .ds-btn-primary:active{opacity:.85;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The default button for secondary actions: Open, Import Excel, Cancel.",
+      "html": "<button class=\"ds-btn-outline\">Import Excel</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:500;font-family: Geist, ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:background .15s, opacity .15s, color .15s;background:var(--card, #ffffff);color:var(--fg, #16130f);border:1px solid var(--border, #e8e4df);} .ds-btn-outline:hover{background:var(--muted, #f3f1ee);} .ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent, #c54a0a) 30%, transparent);}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Row actions in tables and lists: Edit, Change, Remove.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z\"/></svg>Edit</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:500;font-family: Geist, ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:background .15s, opacity .15s, color .15s;background:transparent;color:var(--fg-muted, #5f5a54);border:none;} .ds-btn-ghost:hover{background:var(--muted, #f3f1ee);color:var(--fg, #16130f);} .ds-btn-ghost:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--accent, #c54a0a) 30%, transparent);}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search boxes and form fields, with a soft orange focus ring.",
+      "html": "<label class=\"ds-field\"><span>Full name</span><input class=\"ds-input\" placeholder=\"e.g. Kavindu Perera\"></label>",
+      "css": ".ds-field{display:grid;gap:4px;font-family: Geist, ui-sans-serif, system-ui, sans-serif;font-size:14px;color:var(--fg-muted, #5f5a54);} .ds-input{height:36px;padding:0 12px;border:1px solid var(--border, #e8e4df);border-radius:8px;background:var(--card, #ffffff);color:var(--fg, #16130f);font-size:14px;font-family: Geist, ui-sans-serif, system-ui, sans-serif;outline:none;transition:box-shadow .15s;} .ds-input::placeholder{color:var(--fg-subtle, #706b64);} .ds-input:focus{box-shadow:0 0 0 2px color-mix(in oklab, var(--accent, #c54a0a) 30%, transparent);}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Grouped sidebar with uppercase section labels and an orange-tinted active item.",
+      "html": "<nav class=\"ds-nav\"><p class=\"ds-nav-label\">Sports meet</p><a class=\"ds-nav-item ds-active\" href=\"#\">Schedule</a><a class=\"ds-nav-item\" href=\"#\">Events</a><a class=\"ds-nav-item\" href=\"#\">Entries</a></nav>",
+      "css": ".ds-nav{display:grid;gap:2px;width:220px;font-family: Geist, ui-sans-serif, system-ui, sans-serif;} .ds-nav-label{margin:0 0 6px;padding:0 12px;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-subtle, #706b64);} .ds-nav-item{display:block;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--fg-muted, #5f5a54);text-decoration:none;transition:background .15s,color .15s;} .ds-nav-item:hover{background:var(--muted, #f3f1ee);color:var(--fg, #16130f);} .ds-nav-item.ds-active{background:var(--accent-soft, #f9ede6);color:var(--accent, #c54a0a);font-weight:500;} .ds-nav-item:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in oklab, var(--accent, #c54a0a) 30%, transparent);}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "badge-accent",
+      "description": "Small pills for state: Completed, Not signed in yet, Live, counts.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-success\">Completed</span><span class=\"ds-pill ds-warning\">Not signed in yet</span><span class=\"ds-pill ds-live\"><i></i>Live</span><span class=\"ds-pill ds-accent\">3</span></div>",
+      "css": ".ds-pills{display:flex;gap:8px;flex-wrap:wrap;font-family: Geist, ui-sans-serif, system-ui, sans-serif;} .ds-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;} .ds-success{background:#ecfdf5;color:#047857;} .ds-warning{background:#fffbeb;color:#b45309;} .ds-live{background:#fef2f2;color:#b91c1c;} .ds-live i{width:6px;height:6px;border-radius:50%;background:#ef4444;} .ds-accent{background:var(--accent-soft, #f9ede6);color:var(--accent, #c54a0a);}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The standard container: 12px corners, border and soft lift.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\">Needs you <span>4</span></div><p>Approve 3 entries from captains</p></div>",
+      "css": ".ds-card{width:320px;padding:20px;border:1px solid var(--border, #e8e4df);border-radius:12px;background:var(--card, #ffffff);box-shadow:0 1px 2px rgb(40 28 16 / .04),0 4px 16px rgb(40 28 16 / .06);font-family: Geist, ui-sans-serif, system-ui, sans-serif;transition:box-shadow .2s, transform .2s;} .ds-card:hover{box-shadow:0 2px 4px rgb(40 28 16 / .06),0 12px 32px rgb(40 28 16 / .1);} .ds-card-head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--fg, #16130f);} .ds-card-head span{padding:2px 6px;border-radius:6px;background:var(--accent-soft, #f9ede6);color:var(--accent, #c54a0a);font-size:12px;font-weight:500;} .ds-card p{margin:12px 0 0;font-size:14px;color:var(--fg-muted, #5f5a54);}"
+    },
+    {
+      "name": "Stat with Unit",
+      "kind": "custom",
+      "description": "Signature figure: big tabular numeral, small muted unit, thin progress bar in the house colour.",
+      "html": "<div class=\"ds-stat\"><p><b>213</b><span>pts</span></p><div class=\"ds-bar\"><i></i></div></div>",
+      "css": ".ds-stat{width:240px;font-family: Geist, ui-sans-serif, system-ui, sans-serif;} .ds-stat p{margin:0;color:var(--fg, #16130f);} .ds-stat b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;} .ds-stat span{margin-left:4px;font-size:14px;color:var(--fg-muted, #5f5a54);} .ds-bar{margin-top:10px;height:6px;border-radius:9999px;background:var(--muted, #f3f1ee);overflow:hidden;} .ds-bar i{display:block;width:62%;height:100%;border-radius:9999px;background:#ea580c;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Orange Pavilion",
+    "overview": "The Orange Pavilion is the house tent at the sports ground: a clean, sheltered space where the team gathers, with Oswald orange running through it as the warm, confident thread. The interface stays quiet so the house colour can mean something. Orange marks where you act and who you are; everything else is soft mist and graphite.\n\nThe system is friendly and warm, made for teachers and students alike, and used as much on a phone in the sun as on a laptop at school. Layouts follow a familiar dashboard shape (grouped sidebar, a \"Needs you\" task list, two-column cards, big numbers with small units, status pills) so nobody has to learn the tool on meet day. Warmth comes from soft rounded shapes, gentle orange tints and generous spacing, not from decoration.\n\nThe public landing page is where the pavilion shows off: large display type, the house name with an orange gradient, floating stat chips, and scroll-in motion. The signed-in app is the working tent: calmer, denser and consistent.",
+    "keyCharacteristics": [
+      "Mist-and-graphite neutrals with Pavilion Orange as the single action colour",
+      "Soft, rounded shapes (8px controls, 12px cards, 16px landing cards)",
+      "Soft lifted cards: every card carries a gentle, diffuse lift",
+      "Big tabular numerals with small muted units for points, counts and progress",
+      "Every crest-driven colour is adjusted to stay readable in sunlight",
+      "Full light and dark themes from the same tokens"
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Pavilion Orange is the only accent. Status colours report state; rival house colours identify houses; neither is used to decorate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Crest Rule",
+        "body": "When the action colour comes from an uploaded crest, it is darkened (light mode) or lightened (dark mode) until text on it reaches 4.5:1. Never use a crest colour raw on buttons or text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Number-Then-Unit Rule",
+        "body": "Every key figure is a large tabular numeral followed by a smaller muted unit. Never a bare number, never the unit at the same size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Lift Rule",
+        "body": "Depth is soft and diffuse, never a hard drop shadow. Borders stay as a quiet edge under the shadow; dark mode relies on the border and surface steps rather than shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Pavilion Orange Deep (#c54a0a) for actions in light mode and Pavilion Orange (#ea580c) in dark mode, through the accent tokens, never hard-coded.",
+      "**Do** pair every key figure with a smaller muted unit (The Number-Then-Unit Rule).",
+      "**Do** keep controls at 36px tall with 8px corners and cards at 12px.",
+      "**Do** put status text on its own tint (success on success-tint, and so on).",
+      "**Do** keep printed outputs black on white with plain table borders, readable in black and white.",
+      "**Do** give every key screen a light and a dark version from the same tokens.",
+      "**Do** use the `shadow-card` token for every card; never hand-roll a card shadow."
+    ],
+    "donts": [
+      "**Don't** use rival house colours (Leslie Blue, Nicholas Green) as accents; they only identify those houses.",
+      "**Don't** put white text on a raw crest colour; let the readability adjustment run (The Readable Crest Rule).",
+      "**Don't** add a second accent colour or decorative gradients inside the signed-in app; the orange gradient belongs to the landing hero.",
+      "**Don't** use hard, dark drop shadows; depth stays soft (The Soft Lift Rule)."
+    ]
+  }
+}

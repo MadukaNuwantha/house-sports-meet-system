@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+.turbo
+.env*
+!.env.example
+.DS_Store
+*.log
+coverage
+
+# Mac-only program installed by Impeccable; run "npx impeccable install" on a new machine
+.claude/skills/impeccable/scripts/bin/
