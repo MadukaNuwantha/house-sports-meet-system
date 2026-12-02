@@ -65,3 +65,25 @@ export interface PointsScheme {
   places: number[];
   relayMultiplier: number;
 }
+
+/** A person who can sign in, as the API returns them. */
+export interface UserDto {
+  id: number;
+  name: string;
+  email: string;
+  role: "house_incharge" | "house_teacher" | "student_captain";
+  position: string | null;
+  status: "invited" | "active" | "disabled";
+  /** ISO date (yyyy-mm-dd) of the last sign-in, if any. */
+  lastSignIn: string | null;
+  addedBy: string | null;
+}
+
+/** Who is signed in (GET /me). */
+export type MeDto = Pick<UserDto, "id" | "name" | "email" | "role" | "position">;
+
+/** Every API error has this shape; `code` is stable for the UI to switch on. */
+export interface ApiError {
+  code: string;
+  message: string;
+}

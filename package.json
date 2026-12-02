@@ -5,12 +5,23 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d --wait db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @hss/db db:generate",
+    "db:migrate": "pnpm --filter @hss/db db:migrate",
+    "db:seed": "pnpm --filter @hss/db db:seed",
+    "db:seed:demo": "pnpm --filter @hss/db db:seed:demo",
+    "db:reset": "docker compose down -v && pnpm db:up && pnpm db:migrate && pnpm db:seed:demo",
+    "db:local": "pnpm --filter @hss/db db:local"
   },
   "devDependencies": {
     "turbo": "latest",
     "typescript": "latest"
   },
   "packageManager": "pnpm@12.18.0",
-  "engines": { "node": ">=24" }
+  "engines": {
+    "node": ">=24"
+  }
 }

@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <CircleCheck className="mt-0.5 size-5 shrink-0 text-emerald-500" />
           <div>
             <p className="text-sm font-medium text-fg">{msg.text}</p>
-            <p className="text-xs text-fg-muted">{msg.note}</p>
+            {msg.note && <p className="text-xs text-fg-muted">{msg.note}</p>}
           </div>
         </div>
       )}

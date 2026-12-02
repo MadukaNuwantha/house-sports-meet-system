@@ -9,6 +9,9 @@ import { useStandings } from "@/lib/selectors";
 import { ACCOUNTS, CURRENT_YEAR, MEETS, SCHEDULE, roleTitle } from "@/lib/mock-data";
 import { SchoolLogo } from "@/components/ui/school-logo";
 import { GoogleButton } from "@/components/auth/google-button";
+import { RealSignIn } from "@/components/auth/real-sign-in";
+import { ApiFailure } from "@/lib/api";
+import { DEMO } from "@/lib/mode";
 import { useCountdown } from "@/components/landing/motion";
 import { ordinal } from "@/lib/utils";
 
@@ -18,12 +21,14 @@ const short = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-GB
 /** UI only: the Google button opens a demo picker instead of real Google sign-in. */
 export function LoginView() {
   const router = useRouter();
-  const { signInAs, profile, houseId, theme, toggleTheme } = useApp();
+  const { signInAs, signInWithToken, profile, houseId, theme, toggleTheme } = useApp();
   const table = useStandings();
   const meet = MEETS[0];
   const left = useCountdown(`${meet.date}T08:00:00`);
   const [picking, setPicking] = useState(false);
   const [stamped, setStamped] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -36,6 +41,20 @@ export function LoginView() {
     setPicking(false);
     setStamped(true);
     timer.current = setTimeout(() => router.push("/dashboard"), 900);
+  }
+
+  async function realSignIn(token: string, email?: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      await signInWithToken(token);
+      setStamped(true);
+      timer.current = setTimeout(() => router.push("/dashboard"), 900);
+    } catch (e) {
+      if (e instanceof ApiFailure && e.code === "no_access") router.push(`/no-access?email=${encodeURIComponent(email ?? "")}`);
+      else setError(e instanceof ApiFailure ? e.message : "Sign-in didn't work. Try again.");
+      setBusy(false);
+    }
   }
 
   const fields = [
@@ -107,7 +126,8 @@ export function LoginView() {
               <p className="mt-1 text-xl font-semibold tracking-tight text-fg">House team</p>
             </div>
             <div>
-              <GoogleButton onClick={() => setPicking(true)} />
+              {DEMO ? <GoogleButton onClick={() => setPicking(true)} /> : <RealSignIn onToken={realSignIn} busy={busy} />}
+              {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
               <p className="mt-3 flex gap-2 text-xs text-fg-muted">
                 <ShieldCheck className="size-4 shrink-0" />
                 Use the Gmail address your house in-charge added.

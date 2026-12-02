@@ -1,6 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { MeDto } from "@hss/shared";
+import { api } from "./api";
+import { DEMO } from "./mode";
 import type { Entry, HouseId, PointsScheme, Result, SportsEvent } from "@hss/shared";
 import { applyBrand, type BrandColours } from "./brand";
 import {
@@ -45,7 +49,13 @@ interface AppContextValue extends AppState {
   canRecord: boolean;
   /** Student captain: their entries need approval. */
   isCaptain: boolean;
+  /** Real mode: false until we know whether someone is signed in (GET /me has answered). */
+  meLoaded: boolean;
+  signedIn: boolean;
   signInAs: (accountId: string) => void;
+  /** Real mode: exchange a Google ID token for a session. Throws ApiFailure ("no_access" if not invited). */
+  signInWithToken: (idToken: string) => Promise<MeDto>;
+  signOut: () => Promise<void>;
   setYear: (year: number) => void;
   toggleTheme: () => void;
   saveResults: (eventId: string, results: Result[]) => void;
@@ -60,6 +70,10 @@ interface AppContextValue extends AppState {
 const AppContext = createContext<AppContextValue | null>(null);
 const KEY = "hss-demo-state-v2";
 
+/** Least-privilege stand-in while real mode is still asking who is signed in. */
+const PLACEHOLDER: Account = { id: "0", name: "", email: "", role: "student_captain", status: "active", addedBy: "" };
+const toAccount = (m: MeDto): Account => ({ id: String(m.id), name: m.name, email: m.email, role: m.role, position: m.position ?? undefined, status: "active", addedBy: "" });
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>({
     accountId: "ic",
@@ -73,6 +87,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     submitted: [],
   });
   const [hydrated, setHydrated] = useState(false);
+  const router = useRouter();
+  const [me, setMe] = useState<MeDto | null>(null);
+  const [meLoaded, setMeLoaded] = useState(DEMO);
+
+  // Real mode: who is signed in comes from the server, never from saved browser state.
+  useEffect(() => {
+    if (DEMO) return;
+    api<MeDto>("/me").then(setMe, () => setMe(null)).finally(() => setMeLoaded(true));
+  }, []);
 
   useEffect(() => {
     try {
@@ -90,6 +113,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (hydrated) localStorage.setItem(KEY, JSON.stringify(state));
   }, [state, hydrated]);
 
+  const signInWithToken = useCallback(async (idToken: string) => {
+    const m = await api<MeDto>("/auth/google", { method: "POST", body: { idToken } });
+    setMe(m);
+    setMeLoaded(true);
+    return m;
+  }, []);
+  const signOut = useCallback(async () => {
+    if (!DEMO) await api("/auth/logout", { method: "POST" }).catch(() => {});
+    setMe(null);
+    router.push("/login");
+  }, [router]);
   const signInAs = useCallback((accountId: string) => setState((s) => ({ ...s, accountId })), []);
   const setYear = useCallback((year: number) => setState((s) => ({ ...s, year })), []);
   const toggleTheme = useCallback(() => setState((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" })), []);
@@ -118,7 +152,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo<AppContextValue>(() => {
-    const account = accountById(state.accountId) ?? ACCOUNTS[0];
+    const account = DEMO ? (accountById(state.accountId) ?? ACCOUNTS[0]) : me ? toAccount(me) : PLACEHOLDER;
     return {
       ...state,
       account,
@@ -129,7 +163,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isInCharge: account.role === "house_incharge",
       canRecord: account.role !== "student_captain",
       isCaptain: account.role === "student_captain",
+      meLoaded,
+      signedIn: DEMO || me !== null,
       signInAs,
+      signInWithToken,
+      signOut,
       setYear,
       toggleTheme,
       saveResults,
@@ -140,7 +178,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       resetDemo,
       eventById: (id: string) => state.events.find((e) => e.id === id),
     };
-  }, [state, signInAs, setYear, toggleTheme, saveResults, saveEntry, submitEntries, setPoints, setProfile, resetDemo]);
+  }, [state, me, meLoaded, signInWithToken, signOut, signInAs, setYear, toggleTheme, saveResults, saveEntry, submitEntries, setPoints, setProfile, resetDemo]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

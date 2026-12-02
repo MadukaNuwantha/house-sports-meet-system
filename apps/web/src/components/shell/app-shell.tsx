@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { DEMO } from "@/lib/mode";
 import { History } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { CURRENT_YEAR } from "@/lib/mock-data";
@@ -11,12 +12,20 @@ import { Topbar } from "./topbar";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { isArchive, year, setYear } = useApp();
+  const { isArchive, year, setYear, meLoaded, signedIn } = useApp();
   const pathname = usePathname();
+  const router = useRouter();
+  const isPublic = pathname === "/" || pathname === "/login" || pathname === "/no-access";
+  const goLogin = !DEMO && meLoaded && !signedIn && !isPublic;
+  useEffect(() => {
+    if (goLogin) router.replace("/login");
+  }, [goLogin, router]);
 
   // The login screen has no sidebar or top bar.
   // Public pages have no sidebar or top bar.
-  if (pathname === "/" || pathname === "/login" || pathname === "/no-access") return <>{children}</>;
+  if (isPublic) return <>{children}</>;
+  // Real mode: show nothing until we know who is signed in, so nobody sees a screen meant for someone else.
+  if (!DEMO && (!meLoaded || !signedIn)) return null;
 
   return (
     <div className="flex min-h-screen">

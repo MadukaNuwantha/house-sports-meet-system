@@ -4,7 +4,7 @@ Sports meet system for **one house** (Oswald, orange). A teacher-built replaceme
 
 ## Status (25 Nov 2026)
 - **UI is finished** and runs on demo data in the browser (`apps/web/src/lib/mock-data.ts`, state in `localStorage` key `hss-demo-state-v2`).
-- **Next: backend + database.** The full plan is in `docs/backend-plan.md` (phases B0 to B9, database tables, hosting options). Start with **B0 Foundation**.
+- **Backend: B0 Foundation is built** (branch `b0-foundation`): `apps/api` (NestJS, `/health`), `packages/db` (Drizzle schema, migrations, seed), Zod schemas in `packages/shared`, Docker Postgres, CI. **B1 Sign-in and users** is on branch `b1-sign-in` (Google sign-in, invite list, sessions, Users page). **Next: B2 House setup.** The full plan is in `docs/backend-plan.md`.
 - Replace demo data with the API **page by page**; the UI must look identical. Keep a `NEXT_PUBLIC_DEMO=1` switch until the last page is migrated.
 
 ## Read first
@@ -16,9 +16,9 @@ Sports meet system for **one house** (Oswald, orange). A teacher-built replaceme
 ## Structure
 ```
 apps/web        Next.js 16 frontend (React, TypeScript, Tailwind v4)
-apps/api        (to create in B0) NestJS API
-packages/shared types and rules shared by web + api (houses, grades, age groups, roles)
-packages/db     (to create in B0) Drizzle schema + migrations
+apps/api        NestJS API (port 3002). Bundled with tsup to ESM
+packages/shared types, rules and Zod schemas shared by web + api
+packages/db     Drizzle schema (src/schema), SQL migrations (migrations/), seed (src/seed-data.ts)
 docs/           plans
 ```
 Packages are named `@hss/*`. Run with pnpm + Turborepo: `pnpm install`, `pnpm dev` (web on port 3001), `pnpm build`, `pnpm lint`, `pnpm typecheck`.
@@ -34,9 +34,17 @@ Packages are named `@hss/*`. Run with pnpm + Turborepo: `pnpm install`, `pnpm de
 - Photo reading: Claude API from the server only; a person confirms every extracted row.
 
 ## Still open (ask before assuming)
-Points scheme and tie rule; what the public landing page may show (captains are minors); hosting choice and domain; real school name and crest; photo retention; branch strategy for backend work (UI work was done directly on `main`).
+Points scheme and tie rule; what the public landing page may show (captains are minors); hosting choice and domain; real school name and crest; photo retention; (branch strategy is decided: one branch per phase, `b0-foundation`, `b1-sign-in`, ..., merged into `main` by pull request.)
+
+## Backend commands
+`cp .env.example .env`, then `pnpm db:up` (needs Docker), `pnpm db:migrate`, `pnpm db:seed:demo` (demo data) or `pnpm db:seed` (first-run only), `pnpm dev` (web + api). `pnpm test` runs all tests; the db tests use an in-memory Postgres (PGlite), so they need no Docker. After editing `packages/db/src/schema`, run `pnpm db:generate` and commit the new migration; never edit a migration that has shipped. Health check: `GET http://localhost:3002/health`.
+
+## Real mode vs demo mode (web)
+Demo mode (default) runs on browser-only demo data with a pretend sign-in. For real mode put `NEXT_PUBLIC_DEMO=0` in the root `.env` and restart `pnpm dev`; the web app (`next.config.ts`) reads that same root `.env`. No Docker? `pnpm db:local` runs a real Postgres in one command (set `DB_POOL_MAX=1`), then `pnpm db:seed:demo`. No Google client yet? Set `AUTH_DEV_LOGIN=1` and `NEXT_PUBLIC_DEV_LOGIN=1` for a dev sign-in box (invited emails only; the API refuses it in production). Only the Users, login, no-access and profile pages use the API so far; the other pages still use demo data.
 
 ## Gotchas
+- Google's ID-token sign-in only works through Google's own rendered button, so the real login page shows Google's button, not our styled one.
+- API: esbuild does not emit decorator metadata, so every injected class needs an explicit `@Inject(Token)`. `@hss/*` packages ship TypeScript source, so the API bundles them (`noExternal` in `apps/api/tsup.config.ts`).
 - The dev server sometimes serves **stale CSS** after a build or big change: delete `apps/web/.next` and restart (`pnpm dev`).
 - Demo dates are in Nov 2026, so the finals countdown now reads zero; they live in `mock-data.ts`.
 - `.claude/launch.json` uses a Mac shell; on Windows just run `pnpm dev` in `apps/web`.
