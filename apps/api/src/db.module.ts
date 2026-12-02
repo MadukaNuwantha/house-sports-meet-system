@@ -12,7 +12,7 @@ const CLOSE = Symbol("DB_CLOSE");
       provide: DB,
       inject: [CONFIG],
       useFactory: (config: Config) => {
-        const { db, close } = createDb(config.DATABASE_URL);
+        const { db, close } = createDb(config.DATABASE_URL, config.DB_POOL_MAX);
         return Object.assign(db, { [CLOSE]: close });
       },
     },

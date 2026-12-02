@@ -3,13 +3,16 @@
 import { useState } from "react";
 import { Check, Copy, Pencil, Plus, ShieldAlert, Trash2 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { ACCOUNTS, CAPTAIN_POSITIONS, ROLE_LABEL, roleTitle, type Account, type AccountRole } from "@/lib/mock-data";
+import { CAPTAIN_POSITIONS, ROLE_LABEL, roleTitle, type Account, type AccountRole } from "@/lib/mock-data";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, Field } from "@/components/ui/dialog";
 import { EmptyState, Input, PageHeader, Select, Table } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { ApiFailure } from "@/lib/api";
+import { DEMO } from "@/lib/mode";
+import { useUsers } from "@/lib/use-users";
 import { initials } from "@/lib/utils";
 
 const fmt = (d?: string) => (d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "–");
@@ -18,6 +21,7 @@ const ROLES = Object.keys(ROLE_LABEL) as AccountRole[];
 /** The house in-charge manages who can sign in: teachers, student captains and co-in-charges. */
 export function UsersView() {
   const { isInCharge, account: me, profile } = useApp();
+  const users = useUsers();
   const [q, setQ] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [editing, setEditing] = useState<Account | "new" | null>(null);
@@ -36,7 +40,7 @@ export function UsersView() {
       </>
     );
 
-  const rows = ACCOUNTS.filter(
+  const rows = users.list.filter(
     (a) => (roleFilter === "all" || a.role === roleFilter) && (q === "" || a.name.toLowerCase().includes(q.toLowerCase()) || a.email.includes(q.toLowerCase())),
   );
 
@@ -90,24 +94,31 @@ export function UsersView() {
             ))}
           </tbody>
         </Table>
-        {rows.length === 0 && <p className="px-5 py-10 text-center text-sm text-fg-muted">No one matches these filters.</p>}
+        {users.loading && <p className="px-5 py-10 text-center text-sm text-fg-muted">Loading…</p>}
+        {users.loadError && <p role="alert" className="px-5 py-10 text-center text-sm text-red-600">{users.loadError}</p>}
+        {!users.loading && !users.loadError && rows.length === 0 && <p className="px-5 py-10 text-center text-sm text-fg-muted">No one matches these filters.</p>}
       </Card>
 
       {editing && (
         <UserDialog
           user={editing === "new" ? undefined : editing}
+          users={users}
           onClose={() => setEditing(null)}
           onAdded={(name) => { setEditing(null); setShareWith(name); }}
         />
       )}
-      {removing && <RemoveDialog user={removing} onClose={() => setRemoving(null)} />}
+      {removing && <RemoveDialog user={removing} users={users} onClose={() => setRemoving(null)} />}
       {shareWith && <ShareLinkDialog name={shareWith} onClose={() => setShareWith(null)} />}
     </>
   );
 }
 
-function UserDialog({ user, onClose, onAdded }: { user?: Account; onClose: () => void; onAdded: (name: string) => void }) {
+type UsersApi = ReturnType<typeof useUsers>;
+
+function UserDialog({ user, users, onClose, onAdded }: { user?: Account; users: UsersApi; onClose: () => void; onAdded: (name: string) => void }) {
   const toast = useToast();
+  const [serverError, setServerError] = useState<{ code: string; message: string } | null>(null);
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState(user?.name ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
   const [role, setRole] = useState<AccountRole | "">(user?.role ?? "house_teacher");
@@ -119,17 +130,29 @@ function UserDialog({ user, onClose, onAdded }: { user?: Account; onClose: () =>
     role: !role ? "Choose a role." : null,
     position: role === "student_captain" && !position ? "Choose their position." : null,
   };
-  const err = (k: keyof typeof errors) => (touched ? errors[k] : null);
+  const err = (k: keyof typeof errors) => (touched ? errors[k] : null) ?? (k === "email" && serverError?.code === "email_taken" ? serverError.message : null);
   const notGmail = !errors.email && !/@(gmail|googlemail)\.com$/i.test(email.trim());
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setTouched(true);
+    setServerError(null);
     if (Object.values(errors).some(Boolean)) return;
-    if (user) {
-      toast(`${name.trim()} updated`);
-      onClose();
-    } else onAdded(name.trim());
+    const pos = role === "student_captain" ? position : null;
+    setSaving(true);
+    try {
+      if (user) {
+        await users.update(user.id, { name: name.trim(), role: role as AccountRole, position: pos });
+        toast(`${name.trim()} updated`, DEMO ? undefined : "");
+        onClose();
+      } else {
+        await users.create({ name: name.trim(), email: email.trim(), role: role as AccountRole, ...(pos ? { position: pos } : {}) });
+        onAdded(name.trim());
+      }
+    } catch (err) {
+      setServerError(err instanceof ApiFailure ? err : { code: "error", message: "Couldn't save. Try again." });
+      setSaving(false);
+    }
   }
 
   return (
@@ -138,14 +161,14 @@ function UserDialog({ user, onClose, onAdded }: { user?: Account; onClose: () =>
       description="They'll sign in with this Google account. No password needed."
       onClose={onClose}
       onSubmit={submit}
-      footer={<><Button type="button" onClick={onClose}>Cancel</Button><Button type="submit" variant="primary">{user ? "Save changes" : "Add"}</Button></>}
+      footer={<><Button type="button" onClick={onClose}>Cancel</Button><Button type="submit" variant="primary" disabled={saving}>{user ? "Save changes" : "Add"}</Button></>}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name" error={err("name")} className="sm:col-span-2">
           <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Mr. K. Fernando" className="w-full" />
         </Field>
         <Field label="Gmail address" error={err("email")} hint={notGmail && email ? "Not a Gmail address. It must be a Google account to sign in." : undefined} className="sm:col-span-2">
-          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@gmail.com" className="w-full" />
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@gmail.com" className="w-full" readOnly={!!user && !DEMO} />
         </Field>
         <Field label="Role" error={err("role")}>
           <Select value={role} onChange={(e) => setRole(e.target.value as AccountRole)} className="w-full">
@@ -165,6 +188,7 @@ function UserDialog({ user, onClose, onAdded }: { user?: Account; onClose: () =>
           </p>
         )}
       </div>
+      {serverError && serverError.code !== "email_taken" && <p role="alert" className="mt-4 text-sm text-red-600">{serverError.message}</p>}
       {role === "student_captain" && (
         <p className="mt-4 rounded-lg bg-muted p-3 text-xs text-fg-muted">Captains can add students picked at selections and enter them into events. Their entries wait for approval from a teacher.</p>
       )}
@@ -172,18 +196,20 @@ function UserDialog({ user, onClose, onAdded }: { user?: Account; onClose: () =>
   );
 }
 
-function RemoveDialog({ user, onClose }: { user: Account; onClose: () => void }) {
+function RemoveDialog({ user, users, onClose }: { user: Account; users: UsersApi; onClose: () => void }) {
   const toast = useToast();
+  const [error, setError] = useState<string | null>(null);
   return (
     <Dialog
       size="sm"
       title={`Remove ${user.name}?`}
       onClose={onClose}
-      footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" className="bg-red-600 text-white" onClick={() => { toast(`${user.name} removed`); onClose(); }}>Remove access</Button></>}
+      footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" className="bg-red-600 text-white" onClick={async () => { try { await users.remove(user.id); toast(`${user.name} removed`, DEMO ? undefined : ""); onClose(); } catch (e) { setError(e instanceof Error ? e.message : "Couldn't remove. Try again."); } }}>Remove access</Button></>}
     >
       <p className="text-sm text-fg-muted">
         <span className="font-medium text-fg">{user.email}</span> won&apos;t be able to sign in any more. Anything they recorded stays in the system.
       </p>
+      {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
     </Dialog>
   );
 }
@@ -213,7 +239,7 @@ function ShareLinkDialog({ name, onClose }: { name: string; onClose: () => void 
           {copied ? <><Check className="size-4 text-emerald-600" /> Copied</> : <><Copy className="size-4" /> Copy</>}
         </Button>
       </div>
-      <p className="mt-3 text-xs text-fg-muted">Preview only: {name} hasn&apos;t actually been added yet.</p>
+      {DEMO && <p className="mt-3 text-xs text-fg-muted">Preview only: {name} hasn&apos;t actually been added yet.</p>}
     </Dialog>
   );
 }

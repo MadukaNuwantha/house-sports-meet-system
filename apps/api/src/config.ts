@@ -5,6 +5,8 @@ const schema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
     PORT: z.coerce.number().int().positive().default(3002),
+    /** Connections kept open. Use 1 with `pnpm db:local`, which serves one connection at a time. */
+    DB_POOL_MAX: z.coerce.number().int().min(1).default(10),
     DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
     /** The browser's origin (the web app). Used for the CSRF Origin check. */
     APP_ORIGIN: z.string().url().default("http://localhost:3001"),

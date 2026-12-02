@@ -10,3 +10,4 @@ coverage
 
 # Mac-only program installed by Impeccable; run "npx impeccable install" on a new machine
 .claude/skills/impeccable/scripts/bin/
+.data

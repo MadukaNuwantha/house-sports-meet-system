@@ -4,7 +4,7 @@ import { LogOut } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { roleTitle } from "@/lib/mock-data";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/misc";
 import { HouseBadge } from "@/components/ui/house";
 import { initials } from "@/lib/utils";
@@ -16,7 +16,7 @@ const ACCESS = {
 } as const;
 
 export function ProfileView() {
-  const { user, account, houseId } = useApp();
+  const { user, account, houseId, signOut } = useApp();
   return (
     <>
       <PageHeader crumbs={[{ label: "My profile" }]} title="My profile" />
@@ -42,7 +42,7 @@ export function ProfileView() {
               <p className="text-sm text-fg-muted">{user.email}</p>
               <p className="mt-1 text-xs text-fg-subtle">There&apos;s no password to remember. To use a different Gmail address, ask {account.role === "house_incharge" ? "another house in-charge" : "your house in-charge"} to change it.</p>
             </div>
-            <ButtonLink href="/login" variant="outline" className="text-red-600"><LogOut className="size-4" /> Log out</ButtonLink>
+            <Button variant="outline" className="text-red-600" onClick={() => void signOut()}><LogOut className="size-4" /> Log out</Button>
           </CardBody>
         </Card>
       </div>

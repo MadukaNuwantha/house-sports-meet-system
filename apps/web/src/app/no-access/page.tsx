@@ -1,4 +1,9 @@
+import { Suspense } from "react";
 import { NoAccessView } from "./view";
 export default function Page() {
-  return <NoAccessView />;
+  return (
+    <Suspense>
+      <NoAccessView />
+    </Suspense>
+  );
 }

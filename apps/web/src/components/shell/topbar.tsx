@@ -6,12 +6,13 @@ import { useTasks } from "@/lib/selectors";
 import { Bell, CalendarDays, Check, ChevronDown, ChevronLeft, LogOut, Menu, Moon, Sun, UserRound } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { ACCOUNTS, CURRENT_YEAR, YEARS, roleTitle } from "@/lib/mock-data";
+import { DEMO } from "@/lib/mode";
 import { cn, initials } from "@/lib/utils";
 
 const SWITCH_ACCOUNTS = ACCOUNTS.filter((a) => a.status === "active");
 
 export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boolean; onToggle: () => void; onMobileMenu: () => void }) {
-  const { year, setYear, theme, toggleTheme, user, account, signInAs, profile, isCaptain } = useApp();
+  const { year, setYear, theme, toggleTheme, user, account, signInAs, signOut, profile, isCaptain } = useApp();
   const [open, setOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -97,6 +98,7 @@ export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boole
                 <p className="truncate text-sm font-medium text-fg">{user.email}</p>
                 <p className="text-xs text-fg-muted">Signed in with Google</p>
               </div>
+              {DEMO && <>
               <div className="my-1.5 border-t border-border" />
               <p className="px-2.5 pt-1 pb-1 text-[11px] font-medium tracking-wider text-fg-subtle uppercase">Switch user (demo)</p>
               {SWITCH_ACCOUNTS.map((a) => (
@@ -114,13 +116,14 @@ export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boole
                   {a.id === account.id && <Check className="size-4 shrink-0 text-accent" />}
                 </button>
               ))}
+              </>}
               <div className="my-1.5 border-t border-border" />
               <Link href="/profile" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-fg hover:bg-muted">
                 <UserRound className="size-4 text-fg-muted" /> My profile
               </Link>
-              <Link href="/login" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-red-600 hover:bg-muted">
+              <button onClick={() => { setOpen(false); void signOut(); }} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-red-600 hover:bg-muted">
                 <LogOut className="size-4" /> Log out
-              </Link>
+              </button>
             </div>
           )}
         </div>
