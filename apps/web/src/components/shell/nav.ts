@@ -10,6 +10,8 @@ export interface NavItem {
   icon: LucideIcon;
   /** Who sees this item. Default: everyone. "staff" = in-charge and teachers. */
   show?: "incharge" | "staff";
+  /** Hidden from student captains (they only need a short menu). */
+  hideForCaptain?: boolean;
 }
 
 export const NAV: { section: string; items: NavItem[] }[] = [
@@ -17,26 +19,26 @@ export const NAV: { section: string; items: NavItem[] }[] = [
   {
     section: "Sports meet",
     items: [
-      { label: "Meet overview", href: "/meet", icon: Trophy },
+      { label: "Meet overview", href: "/meet", icon: Trophy, hideForCaptain: true },
       { label: "Schedule", href: "/schedule", icon: CalendarDays },
-      { label: "Events", href: "/events", icon: ListChecks },
+      { label: "Events", href: "/events", icon: ListChecks, hideForCaptain: true },
       { label: "Entries", href: "/entries", icon: ClipboardList },
-      { label: "Results", href: "/results", icon: Medal },
-      { label: "Standings", href: "/leaderboard", icon: BarChart3 },
+      { label: "Results", href: "/results", icon: Medal, hideForCaptain: true },
+      { label: "Standings", href: "/leaderboard", icon: BarChart3, hideForCaptain: true },
     ],
   },
   {
     section: "House",
     items: [
       { label: "Students", href: "/students", icon: Users },
-      { label: "House officials", href: "/staff", icon: UserCog },
+      { label: "House officials", href: "/staff", icon: UserCog, hideForCaptain: true },
     ],
   },
   {
-    section: "History",
+    section: "Past years",
     items: [
-      { label: "Year archive", href: "/history", icon: History },
-      { label: "House records", href: "/records", icon: Award },
+      { label: "Year archive", href: "/history", icon: History, hideForCaptain: true },
+      { label: "House records", href: "/records", icon: Award, hideForCaptain: true },
     ],
   },
   { section: "Tools", items: [{ label: "Digitize", href: "/digitize", icon: ScanLine, show: "staff" }] },

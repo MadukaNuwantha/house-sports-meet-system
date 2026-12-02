@@ -28,6 +28,8 @@ interface AppState {
   events: SportsEvent[];
   points: PointsScheme;
   profile: HouseProfile;
+  /** Event ids a captain has sent for approval. */
+  submitted: string[];
 }
 
 interface AppContextValue extends AppState {
@@ -48,6 +50,7 @@ interface AppContextValue extends AppState {
   toggleTheme: () => void;
   saveResults: (eventId: string, results: Result[]) => void;
   saveEntry: (entry: Entry) => void;
+  submitEntries: (eventIds: string[]) => void;
   setPoints: (p: PointsScheme) => void;
   setProfile: (p: HouseProfile) => void;
   resetDemo: () => void;
@@ -67,6 +70,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     events: INITIAL_EVENTS,
     points: DEFAULT_POINTS,
     profile: { houseName: "Oswald", schoolName: "College Sports", logo: null, brand: null },
+    submitted: [],
   });
   const [hydrated, setHydrated] = useState(false);
 
@@ -98,13 +102,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setState((s) => ({
         ...s,
         entries: [...s.entries.filter((e) => e.eventId !== entry.eventId), ...(entry.studentIds.length ? [entry] : [])],
+        submitted: s.submitted.filter((id) => id !== entry.eventId),
       })),
+    [],
+  );
+  const submitEntries = useCallback(
+    (eventIds: string[]) => setState((s) => ({ ...s, submitted: [...new Set([...s.submitted, ...eventIds])] })),
     [],
   );
   const setPoints = useCallback((points: PointsScheme) => setState((s) => ({ ...s, points })), []);
   const setProfile = useCallback((profile: HouseProfile) => setState((s) => ({ ...s, profile })), []);
   const resetDemo = useCallback(
-    () => setState((s) => ({ ...s, results: INITIAL_RESULTS, entries: INITIAL_ENTRIES, events: INITIAL_EVENTS, points: DEFAULT_POINTS })),
+    () => setState((s) => ({ ...s, results: INITIAL_RESULTS, entries: INITIAL_ENTRIES, events: INITIAL_EVENTS, points: DEFAULT_POINTS, submitted: [] })),
     [],
   );
 
@@ -125,12 +134,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toggleTheme,
       saveResults,
       saveEntry,
+      submitEntries,
       setPoints,
       setProfile,
       resetDemo,
       eventById: (id: string) => state.events.find((e) => e.id === id),
     };
-  }, [state, signInAs, setYear, toggleTheme, saveResults, saveEntry, setPoints, setProfile, resetDemo]);
+  }, [state, signInAs, setYear, toggleTheme, saveResults, saveEntry, submitEntries, setPoints, setProfile, resetDemo]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

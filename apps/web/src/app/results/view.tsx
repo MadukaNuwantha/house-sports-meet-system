@@ -56,9 +56,14 @@ export function ResultsView() {
       return rest;
     });
     setSaved(selected);
-    const next = events.find((e) => e.id !== selected && !results.some((r) => r.eventId === e.id) && (ag === "all" || e.ageGroup === ag));
-    if (next) setTimeout(() => setSelected(next.id), 600);
   }
+
+  const nextEvent = events.find((e) => e.id !== selected && !results.some((r) => r.eventId === e.id) && (ag === "all" || e.ageGroup === ag));
+  const missing = rows.some((r) => !r.houseId)
+    ? "Choose a house for 1st, 2nd and 3rd place to save."
+    : !valid
+      ? "Each place needs a different house."
+      : null;
 
   return (
     <>
@@ -68,7 +73,7 @@ export function ResultsView() {
         subtitle={canRecord ? "Pick an event, record 1st–3rd, and save. Points and standings update instantly." : "Results recorded by the house in-charge and teachers."}
       />
       <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <Card className="flex max-h-[70vh] flex-col">
+        <Card className="order-2 flex max-h-[70vh] flex-col lg:order-1">
           <div className="border-b border-border p-3">
             <Select value={ag} onChange={(e) => setAg(e.target.value)} className="w-full">
               <option value="all">All age groups</option>
@@ -92,7 +97,7 @@ export function ResultsView() {
           </div>
         </Card>
 
-        <Card>
+        <Card className="order-1 lg:order-2">
           <CardHeader
             title={eventLabel(event)}
             action={existing.length ? <Badge tone="success">Recorded</Badge> : <Badge>Awaiting results</Badge>}
@@ -132,8 +137,9 @@ export function ResultsView() {
             {canRecord && (
               <div className="mt-4 flex items-center justify-end gap-3">
                 {saved === selected && <span className="flex items-center gap-1.5 text-sm text-emerald-600"><Medal className="size-4" /> Saved · standings updated</span>}
-                {!valid && rows.some((r) => r.houseId) && <span className="text-sm text-amber-600">Each place needs a different house.</span>}
+                {canRecord && missing && <span className="text-sm text-amber-700 dark:text-amber-300">{missing}</span>}
                 <Button variant="primary" disabled={!valid} onClick={save}>Save results</Button>
+                {saved === selected && nextEvent && <Button variant="outline" onClick={() => { setSelected(nextEvent.id); setSaved(null); }}>Next event: {eventLabel(nextEvent)} →</Button>}
               </div>
             )}
           </div>

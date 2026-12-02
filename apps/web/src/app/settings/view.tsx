@@ -20,7 +20,7 @@ export function SettingsView() {
   const [relay, setRelay] = useState(String(points.relayMultiplier));
   const [saved, setSaved] = useState(false);
   const [dialog, setDialog] = useState<"houses" | "ages" | "roles" | null>(null);
-  const editBtn = (d: "houses" | "ages" | "roles") => <Button variant="outline" className="h-8" onClick={() => setDialog(d)}><Pencil className="size-3.5" /> Edit</Button>;
+  const editBtn = (d: "houses" | "ages" | "roles") => <Button variant="outline" className="h-11 sm:h-8" onClick={() => setDialog(d)}><Pencil className="size-3.5" /> Edit</Button>;
 
   if (!isInCharge)
     return (

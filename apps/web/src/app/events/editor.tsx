@@ -84,8 +84,10 @@ export function EventEditor({ initial, onClose }: { initial: EventDefinition | n
             <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-medium text-fg">Who can compete?</span>
               <div className="flex gap-3 text-xs">
-                <button type="button" className="text-accent hover:underline" onClick={() => toggle(allKeys, true)}>Select all</button>
-                <button type="button" className="text-fg-muted hover:underline" onClick={() => toggle(allKeys, false)}>Clear</button>
+                <button type="button" className="py-1 text-accent hover:underline" onClick={() => toggle(AGE_GROUPS.map((a) => k(a.code, "boys")), true)}>All boys</button>
+                <button type="button" className="py-1 text-accent hover:underline" onClick={() => toggle(AGE_GROUPS.map((a) => k(a.code, "girls")), true)}>All girls</button>
+                <button type="button" className="py-1 text-accent hover:underline" onClick={() => toggle(allKeys, true)}>Everyone</button>
+                <button type="button" className="py-1 text-fg-muted hover:underline" onClick={() => toggle(allKeys, false)}>Clear</button>
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border border-border">

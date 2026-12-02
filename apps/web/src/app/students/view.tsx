@@ -36,7 +36,7 @@ export function StudentsView() {
         subtitle={`${OUR_STUDENTS.length} ${houseName} students taking part in the sports meet`}
         actions={
           <>
-            <Button onClick={() => setDialog("import")}><Upload className="size-4" /> Import Excel</Button>
+            <Button onClick={() => setDialog("import")}><Upload className="size-4" /> Add many from Excel</Button>
             <Button variant="primary" onClick={() => setDialog("add")}><Plus className="size-4" /> Add student</Button>
           </>
         }

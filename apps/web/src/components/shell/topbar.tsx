@@ -11,7 +11,7 @@ import { cn, initials } from "@/lib/utils";
 const SWITCH_ACCOUNTS = ACCOUNTS.filter((a) => a.status === "active");
 
 export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boolean; onToggle: () => void; onMobileMenu: () => void }) {
-  const { year, setYear, theme, toggleTheme, user, account, signInAs, profile } = useApp();
+  const { year, setYear, theme, toggleTheme, user, account, signInAs, profile, isCaptain } = useApp();
   const [open, setOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boole
       </div>
 
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <label className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-fg hover:bg-muted">
+        {!isCaptain && <label className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-fg hover:bg-muted">
           <CalendarDays className="size-[18px] text-fg-muted" />
           <span className="sr-only">Academic year</span>
           <select value={year} onChange={(e) => setYear(Number(e.target.value))} className="cursor-pointer bg-transparent font-medium outline-none">
@@ -56,7 +56,7 @@ export function Topbar({ collapsed, onToggle, onMobileMenu }: { collapsed: boole
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <button onClick={toggleTheme} className="rounded-lg p-2 text-fg-muted hover:bg-muted hover:text-fg" aria-label="Toggle dark mode">
           {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
         </button>

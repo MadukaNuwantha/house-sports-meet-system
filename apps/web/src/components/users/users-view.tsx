@@ -79,10 +79,10 @@ export function UsersView() {
                   {a.id !== me.id && (
                     <>
                       {a.status === "invited" && (
-                        <Button variant="ghost" className="h-8 px-2.5" onClick={() => setShareWith(a.name)}><Copy className="size-4" /> Link</Button>
+                        <Button variant="ghost" className="h-11 sm:h-8 px-2.5" onClick={() => setShareWith(a.name)}><Copy className="size-4" /> Link</Button>
                       )}
-                      <Button variant="ghost" className="h-8 px-2.5" aria-label={`Edit ${a.name}`} onClick={() => setEditing(a)}><Pencil className="size-4" /></Button>
-                      <Button variant="ghost" className="h-8 px-2.5 hover:text-red-600" aria-label={`Remove ${a.name}`} onClick={() => setRemoving(a)}><Trash2 className="size-4" /></Button>
+                      <Button variant="ghost" className="h-11 sm:h-8 px-2.5" aria-label={`Edit ${a.name}`} onClick={() => setEditing(a)}><Pencil className="size-4" /> Edit</Button>
+                      <Button variant="ghost" className="h-11 sm:h-8 px-2.5 hover:text-red-600" aria-label={`Remove ${a.name}`} onClick={() => setRemoving(a)}><Trash2 className="size-4" /> Remove</Button>
                     </>
                   )}
                 </td>
@@ -199,6 +199,14 @@ function ShareLinkDialog({ name, onClose }: { name: string; onClose: () => void 
       onClose={onClose}
       footer={<Button variant="primary" onClick={onClose}>Done</Button>}
     >
+      <a
+        href={`https://wa.me/?text=${encodeURIComponent(`Hi ${name}, sign in to the house sports site here with your Gmail: ${link}`)}`}
+        target="_blank"
+        rel="noreferrer"
+        className="mb-3 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-3.5 text-sm font-medium text-accent-fg hover:opacity-90"
+      >
+        Send on WhatsApp
+      </a>
       <div className="flex gap-2">
         <Input readOnly value={link} className="flex-1 font-mono text-xs" onFocus={(e) => e.target.select()} />
         <Button onClick={() => { navigator.clipboard?.writeText(link).catch(() => {}); setCopied(true); }}>

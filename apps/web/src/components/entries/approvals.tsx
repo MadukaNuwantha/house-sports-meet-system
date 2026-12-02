@@ -8,21 +8,29 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 
 /** Shown to student captains above the entry form. UI only. */
-export function CaptainBanner() {
+export function CaptainBanner({ ready, waiting, onSend }: { ready: number; waiting: number; onSend: () => void }) {
   const toast = useToast();
   const incharge = ACCOUNTS.find((a) => a.role === "house_incharge")?.name ?? "your house in-charge";
   return (
-    <Card className="mb-6 flex flex-wrap items-center gap-4 border-accent/30 bg-accent-soft p-5">
-      <UserRoundCheck className="size-6 shrink-0 text-accent" />
+    <Card className="mb-6 flex flex-col gap-4 border-accent/30 bg-accent-soft p-5 sm:flex-row sm:items-center">
+      <UserRoundCheck className="hidden size-6 shrink-0 text-accent sm:block" />
       <div className="min-w-0 flex-1">
         <p className="font-medium text-fg">Enter the students picked at selections</p>
         <p className="text-sm text-fg-muted">
-          Choose them for each event below, then press <span className="font-medium text-fg">Submit for approval</span>. {incharge} will check them before they count.
-          Selected student not in the list? Add them on the Students page first.
+          Choose a student for each event. When you are done, send them to {incharge} to check.
+          Student not in the list? Add them on the Students page first.
+        </p>
+        <p className="mt-2 text-sm font-medium text-fg">
+          {ready} ready to send · {waiting} waiting for approval
         </p>
       </div>
-      <Button variant="primary" onClick={() => toast(`Entries sent to ${incharge} for approval`)}>
-        <Send className="size-4" /> Submit for approval
+      <Button
+        variant="primary"
+        className="w-full sm:w-auto"
+        disabled={ready === 0}
+        onClick={() => { onSend(); toast(`${ready} ${ready === 1 ? "event" : "events"} sent to ${incharge} for approval`); }}
+      >
+        <Send className="size-4" /> {ready > 0 ? `Send ${ready} ${ready === 1 ? "event" : "events"}` : "Nothing to send yet"}
       </Button>
     </Card>
   );
@@ -47,10 +55,10 @@ export function PendingApprovals() {
               <p className="text-xs text-fg-muted">Submitted by {p.submittedBy} · {p.submitted}</p>
             </div>
             <div className="flex gap-2">
-              <Button className="h-8 hover:text-red-600" onClick={() => { setHandled((h) => [...h, p.id]); toast(`${p.event} sent back to ${p.submittedBy}`); }}>
+              <Button className="h-11 sm:h-8 hover:text-red-600" onClick={() => { setHandled((h) => [...h, p.id]); toast(`${p.event} sent back to ${p.submittedBy}`); }}>
                 <X className="size-4" /> Reject
               </Button>
-              <Button variant="primary" className="h-8" onClick={() => { setHandled((h) => [...h, p.id]); toast(`${p.event} approved`); }}>
+              <Button variant="primary" className="h-11 sm:h-8" onClick={() => { setHandled((h) => [...h, p.id]); toast(`${p.event} approved`); }}>
                 <Check className="size-4" /> Approve
               </Button>
             </div>

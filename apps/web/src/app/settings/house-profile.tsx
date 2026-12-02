@@ -85,11 +85,11 @@ export function HouseProfileCard() {
               <SchoolLogo size={96} logo={logo} name={name || profile.houseName} />
             </div>
             <div className="flex gap-2">
-              <Button type="button" className="h-8" onClick={() => fileRef.current?.click()}>
+              <Button type="button" className="h-11 sm:h-8" onClick={() => fileRef.current?.click()}>
                 <ImageUp className="size-4" /> {logo ? "Change" : "Upload crest"}
               </Button>
               {logo && (
-                <Button type="button" variant="ghost" className="h-8 px-2 hover:text-red-600" aria-label="Remove crest" onClick={() => setLogo(null)}>
+                <Button type="button" variant="ghost" className="h-11 sm:h-8 px-2 hover:text-red-600" aria-label="Remove crest" onClick={() => setLogo(null)}>
                   <Trash2 className="size-4" />
                 </Button>
               )}

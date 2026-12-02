@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, Clock, FileDown, MapPin, Pencil, Printer, Trash2 } from "lucide-react";
+import { CalendarPlus, Clock, MapPin, Pencil, Printer, Trash2 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SCHEDULE, type ScheduleItem } from "@/lib/mock-data";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -74,7 +74,7 @@ export function ScheduleView() {
       </div>
 
       <Card>
-        <CardHeader title={longDate(day)} count={items.length} action={<Button variant="outline" className="h-8" onClick={() => setPrinting(true)}><FileDown className="size-4" /> Print / PDF</Button>} />
+        <CardHeader title={longDate(day)} count={items.length} />
         <div className="px-5 pb-3">
           {items.map((s) => (
             <div key={s.id} className="flex flex-wrap items-start gap-4 border-b border-border py-4 last:border-0">
@@ -86,13 +86,13 @@ export function ScheduleView() {
                   <span className="flex items-center gap-1 text-xs text-fg-muted"><MapPin className="size-3.5" />{s.venue}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1">
-                  {s.categories.map((c) => <span key={catLabel(c)} className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-fg-muted">{catLabel(c)}</span>)}
+                  {s.categories.map((c) => <span key={catLabel(c)} className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-fg-muted">{catLabel(c)}</span>)}
                 </div>
               </div>
               {isInCharge && (
                 <div className="flex gap-1">
-                  <Button variant="ghost" className="h-8 px-2.5" aria-label={`Edit ${s.eventName} ${s.round}`} onClick={() => setEditing(s)}><Pencil className="size-4" /></Button>
-                  <Button variant="ghost" className="h-8 px-2.5 hover:text-red-600" aria-label={`Remove ${s.eventName} ${s.round}`} onClick={() => setRemoving(s)}><Trash2 className="size-4" /></Button>
+                  <Button variant="outline" aria-label={`Edit ${s.eventName} ${s.round}`} onClick={() => setEditing(s)}><Pencil className="size-4" /> Edit</Button>
+                  <Button variant="outline" className="hover:text-red-600" aria-label={`Remove ${s.eventName} ${s.round}`} onClick={() => setRemoving(s)}><Trash2 className="size-4" /> Remove</Button>
                 </div>
               )}
             </div>

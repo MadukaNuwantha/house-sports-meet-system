@@ -8,7 +8,7 @@ import { useMeetProgress, useStandings, useTasks, type Task } from "@/lib/select
 import { MEETS, OFFICIALS, eventLabel, studentById, CURRENT_YEAR } from "@/lib/mock-data";
 import { pointsFor } from "@/lib/points";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { BigNumber, DateBadge, PageHeader, Progress } from "@/components/ui/misc";
 import { HouseBadge, HouseCrest, HouseDot, house, useHouseName } from "@/components/ui/house";
 import { ordinal } from "@/lib/utils";
@@ -46,13 +46,6 @@ export function Dashboard() {
             {today}
             <div className="text-sm">{user.title}</div>
           </>
-        }
-        actions={
-          tasks.length > 0 && (
-            <Button variant="outline" className="h-8 text-[13px]" onClick={() => document.getElementById("needs-you")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
-              {tasks.length} waiting on you
-            </Button>
-          )
         }
       />
 
@@ -146,7 +139,7 @@ export function Dashboard() {
 
         <div className="flex flex-col gap-6">
           <Card>
-            <CardHeader title="House standings" action={<ButtonLink href="/leaderboard" variant="primary" className="h-8">Standings</ButtonLink>} />
+            <CardHeader title="House standings" action={<ButtonLink href="/leaderboard" variant="primary" className="h-11 sm:h-8">Standings</ButtonLink>} />
             <div className="px-5 pb-4">
               {table.map((s, i) => (
                 <div key={s.houseId} className="border-b border-border py-3 last:border-0">

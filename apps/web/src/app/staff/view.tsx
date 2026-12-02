@@ -57,7 +57,7 @@ export function StaffView() {
                 <td className="text-fg-muted">{r.type}</td>
                 {canEdit && (
                   <td className="text-right">
-                    <Button variant="ghost" className="h-8 px-2.5" onClick={() => setDialog({ name: r.name, role: r.role })} aria-label={`Change ${r.role}`}>
+                    <Button variant="ghost" className="h-11 sm:h-8 px-2.5" onClick={() => setDialog({ name: r.name, role: r.role })} aria-label={`Change ${r.role}`}>
                       <Pencil className="size-4" /> Change
                     </Button>
                   </td>

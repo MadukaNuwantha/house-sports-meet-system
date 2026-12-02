@@ -65,7 +65,7 @@ export function EmptyState({ icon, title, children }: { icon?: React.ReactNode; 
 export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
-      className={cn("h-9 rounded-lg border border-border bg-card px-3 pr-8 text-sm text-fg outline-none focus:ring-2 focus:ring-accent/30", className)}
+      className={cn("h-11 sm:h-9 rounded-lg border border-border bg-card px-3 pr-8 text-sm text-fg outline-none focus:ring-2 focus:ring-accent/30", className)}
       {...props}
     />
   );
@@ -74,7 +74,7 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={cn("h-9 rounded-lg border border-border bg-card px-3 text-sm text-fg outline-none placeholder:text-fg-subtle focus:ring-2 focus:ring-accent/30", className)}
+      className={cn("h-11 sm:h-9 rounded-lg border border-border bg-card px-3 text-sm text-fg outline-none placeholder:text-fg-subtle focus:ring-2 focus:ring-accent/30", className)}
       {...props}
     />
   );

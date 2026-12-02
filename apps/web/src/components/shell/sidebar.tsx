@@ -31,7 +31,7 @@ export function Sidebar({ collapsed, mobileOpen, onClose }: { collapsed: boolean
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-4">
           {NAV.map((group) => {
-            const items = group.items.filter((i) => !i.show || (i.show === "incharge" ? isInCharge : !isCaptain));
+            const items = group.items.filter((i) => !(isCaptain && i.hideForCaptain) && (!i.show || (i.show === "incharge" ? isInCharge : !isCaptain)));
             if (!items.length) return null;
             return (
               <div key={group.section} className="mb-5">
