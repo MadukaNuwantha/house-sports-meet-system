@@ -35,7 +35,10 @@ export function nextGrade(grade: Grade): Grade | undefined {
   return GRADES[i + 1];
 }
 
-/** One school login (sports department) and one shared login per house. */
+/**
+ * @deprecated Old whole-school vocabulary. The Oswald House roles are `roleSchema` in schemas.ts
+ * (house_incharge, house_teacher, student_captain). Replace this in phase B1.
+ */
 export const USER_ROLES = ["school", "house"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 

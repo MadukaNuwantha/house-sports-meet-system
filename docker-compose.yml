@@ -1,0 +1,18 @@
+# Local PostgreSQL for development: `pnpm db:up`
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: hss
+      POSTGRES_PASSWORD: hss
+      POSTGRES_DB: hss
+    ports:
+      - "5432:5432"
+    volumes:
+      - hss-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hss"]
+      interval: 5s
+      retries: 10
+volumes:
+  hss-db:
